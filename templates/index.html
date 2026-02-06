@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>TrialMatch AI</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f8f9fa; margin: 0; padding: 20px; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; }
+        .card { background: white; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); padding: 20px; }
+        .upload-btn { background-color: #5d3fd3; color: white; padding: 10px 20px; border-radius: 6px; text-decoration: none; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { text-align: left; padding: 15px; border-bottom: 1px solid #eee; }
+        th { color: #666; font-size: 0.9em; text-transform: uppercase; }
+        .match-btn { background-color: #f0f0f5; color: #5d3fd3; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: 500; }
+        .match-btn:hover { background-color: #e0e0e5; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>TrialMatch AI</h1>
+        <span>User: Dr. Smith</span>
+    </div>
+
+    <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h2>Patient Cohort</h2>
+            <form action="/upload" method="post" enctype="multipart/form-data">
+                <input type="file" name="file" id="file" style="display:none;" onchange="this.form.submit()">
+                <label for="file" class="upload-btn">↑ Upload New Patient Data</label>
+            </form>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Patient File</th>
+                    <th>Key Conditions</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for patient in patients %}
+                <tr>
+                    <td>{{ patient.filename }}</td>
+                    <td>{{ patient.conditions }}</td>
+                    <td><a href="/match/{{ patient.filename }}" class="match-btn">Find Matches</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>
